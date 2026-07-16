@@ -48,7 +48,7 @@ kit-dev-economico/
 **2. Rode o instalador do kit:**
 
 ```bash
-git clone <URL-DESTE-REPO> kit-dev-economico
+git clone https://github.com/zxmarketingdigital/kit-dev-economico.git
 cd kit-dev-economico
 ./instalar.sh
 ```
