@@ -1,11 +1,11 @@
 ---
 name: revisar-com-codex
-description: "Revisa código usando o Codex CLI da OpenAI (GPT-5.6) como segundo par de olhos independente, e consolida os achados — opcionalmente cruzando com a própria análise do Claude. Use SEMPRE que o usuário disser: revisar com codex, revisão com codex, codex review, passar no codex, revisar projeto com codex, segundo olhar codex, auditar com codex, code review com codex, o que o codex acha do meu código, revisar com terra, revisar com sol, revisa o que eu mudei."
+description: "Revisa código usando o Codex CLI da OpenAI (GPT-6) como segundo par de olhos independente, e consolida os achados — opcionalmente cruzando com a própria análise do Claude. Use SEMPRE que o usuário disser: revisar com codex, revisão com codex, codex review, passar no codex, revisar projeto com codex, segundo olhar codex, auditar com codex, code review com codex, o que o codex acha do meu código, revisar com terra, revisar com sol, revisa o que eu mudei."
 model: sonnet
 effort: medium
 ---
 
-# /revisar-com-codex — Segundo par de olhos externo (Codex GPT-5.6)
+# /revisar-com-codex — Segundo par de olhos externo (Codex GPT-6)
 
 Usa o **Codex CLI** como revisor externo — um **segundo modelo**, com perspectiva independente da do Claude. O Claude **orquestra** via Bash (chama o binário como subprocesso, traz a saída, consolida) — não "vira" o Codex.
 
@@ -14,8 +14,8 @@ Por que vale: dois modelos diferentes erram em lugares diferentes. O revisor ext
 ## Modelo
 
 ```
-CODEX_MODEL="gpt-5.6-terra"   # padrão — funciona no plano ChatGPT comum
-# Se você tem Codex Plus (pago), troque por "gpt-5.6-sol" pra revisão mais profunda.
+CODEX_MODEL="gpt-6.1-terra"   # padrão — funciona no plano ChatGPT comum
+# Se você tem Codex Plus (pago), troque por "gpt-6.2-sol" pra revisão mais profunda.
 ```
 
 ## Passos
@@ -26,13 +26,13 @@ CODEX_MODEL="gpt-5.6-terra"   # padrão — funciona no plano ChatGPT comum
 
    ```bash
    # revisar mudanças ainda não commitadas:
-   codex review --uncommitted -c model="gpt-5.6-terra"
+   codex review --uncommitted -c model="gpt-6.1-terra"
 
    # revisar a branch atual contra a base:
-   codex review --base main -c model="gpt-5.6-terra"
+   codex review --base main -c model="gpt-6.1-terra"
 
    # arquivo solto / fora de repo git (aceita prompt de foco):
-   codex exec --skip-git-repo-check -c model="gpt-5.6-terra" "revise <arquivo> procurando bugs de correção, segurança e casos-limite"
+   codex exec --skip-git-repo-check -c model="gpt-6.1-terra" "revise <arquivo> procurando bugs de correção, segurança e casos-limite"
    ```
 
    > `codex review --base <ref>` NÃO aceita prompt extra junto (são mutuamente exclusivos). Prompt de foco só no `--uncommitted` ou via `codex exec`.
