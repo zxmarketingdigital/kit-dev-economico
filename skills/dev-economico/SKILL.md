@@ -31,7 +31,7 @@ Antes de escrever qualquer coisa:
 
 - **Modo econômico LIGADO** → delegue a escrita ao Codex, do projeto, via Bash:
   ```bash
-  codex exec --sandbox workspace-write -c model="gpt-5.6-terra" \
+  codex exec --sandbox workspace-write -c model="gpt-6.1-terra" \
     "<prompt de implementação: o plano + arquivos-alvo + padrões do projeto + DoD>"
   ```
   O Codex fica **contido ao workspace** (edita só o projeto, sem rede/fora). Se um passo exigir rede/instalar deps, **você (Claude)** roda essa parte — não eleve o sandbox. Depois leia `git diff`.
@@ -41,7 +41,7 @@ Antes de escrever qualquer coisa:
 ### 3. Revisa — SEMPRE 2 modelos independentes
 Não importa quem escreveu, a revisão é dupla:
 - **Claude revisa** o diff (`git diff`) com as lentes: correção, segurança, dados, casos-limite, build.
-- **Codex revisa** por fora (skill `/revisar-com-codex`): `codex review --uncommitted -c model="gpt-5.6-terra"`.
+- **Codex revisa** por fora (skill `/revisar-com-codex`): `codex review --uncommitted -c model="gpt-6.1-terra"`.
 - **Teste com DADOS REAIS.** Rode o código no caminho real e **observe o efeito**. `success:true`, `HTTP 200`, "testes OK" **não são prova**.
 - Consolide os achados por severidade (HIGH/MEDIUM/LOW), com dedup.
 

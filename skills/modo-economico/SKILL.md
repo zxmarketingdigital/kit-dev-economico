@@ -12,7 +12,7 @@ Liga ou desliga o **modo econômico**. Fluxo fixo, sem análise: rodar o script 
 ## Mecânica
 
 - **Flag:** presença do arquivo `~/.claude/.modo-economico`.
-- **Quando LIGADO:** toda **escrita de código** (via `/dev-economico` ou edição direta) é delegada ao **Codex** via `codex exec --sandbox workspace-write -c model="gpt-5.6-terra"` — que roda na sua conta ChatGPT, **zero cota Claude**. O Claude apenas **orquestra** (monta o prompt, lê o diff) e **revisa** (mantém 2 modelos independentes — a revisão é barata perto de implementar).
+- **Quando LIGADO:** toda **escrita de código** (via `/dev-economico` ou edição direta) é delegada ao **Codex** via `codex exec --sandbox workspace-write -c model="gpt-6.1-terra"` — que roda na sua conta ChatGPT, **zero cota Claude**. O Claude apenas **orquestra** (monta o prompt, lê o diff) e **revisa** (mantém 2 modelos independentes — a revisão é barata perto de implementar).
 - **Sandbox:** `workspace-write` — o Codex edita **só os arquivos do projeto atual**, sem rede nem acesso a fora. NÃO usar `danger-full-access`. Se um passo exigir rede/instalar deps, o **Claude** roda essa parte — não elevar o sandbox do Codex.
 - **Toggle manual:** não há fonte local confiável da cota **semanal** do plano. Ligue quando vir no `/usage` que passou de ~70%, e desligue no reset.
 - Dois outros componentes leem o mesmo flag: o hook `~/.claude/hooks/modo-economico-nudge.sh` (lembra o Claude a delegar em prompts de código) e a skill `dev-economico` (usa o Codex na fase de implementação).

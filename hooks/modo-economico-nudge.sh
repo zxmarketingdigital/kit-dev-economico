@@ -36,7 +36,7 @@ Este pedido tem cara de implementação de código. NÃO escreva o código na m�
 Delegue a ESCRITA ao Codex e reserve o Claude pra orquestrar + revisar:
  1. Monte um prompt de implementação claro (o quê + arquivos + padrões/constraints do projeto).
  2. Rode via Bash, dentro do projeto, com o Codex CONTIDO ao workspace (sandbox seguro):
-      codex exec --sandbox workspace-write -c model="gpt-5.6-terra" "<prompt de implementação>"
+      codex exec --sandbox workspace-write -c model="gpt-6.1-terra" "<prompt de implementação>"
     (edita só os arquivos do projeto, sem rede/fora).
     Se o passo exigir rede/instalar deps, o CLAUDE roda essa parte — não eleve o sandbox do Codex.
  3. LEIA o diff que o Codex gerou (git diff) e REVISE você mesmo + com /revisar-com-codex
